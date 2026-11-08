@@ -1,0 +1,26 @@
+# Owners of the community repository. Branch protection on main requires a
+# code-owner review, so these lines decide who must approve each change.
+# Under the Foundation's Bylaws (Section 8.1), the Community Recognition
+# Framework is within the Executive Director's authority.
+
+# Default: the Executive Director.
+*                       @cbuahin
+
+# Award pull requests (bot-written records): badge reviewers, a team whose
+# membership the Executive Director sets.
+/awards/log.jsonl       @HydroCouple/recognition-reviewers
+/awards/rejected.jsonl  @HydroCouple/recognition-reviewers
+/awards/held.jsonl      @HydroCouple/recognition-reviewers
+/CONTRIBUTORS.md        @HydroCouple/recognition-reviewers
+
+# Human-proposed badges and opt-outs: any Maintainer may approve. An opt-out
+# PR must come from the person opting out.
+/awards/manual.toml     @HydroCouple/pumpstation @HydroCouple/officers
+/awards/optout.toml     @HydroCouple/pumpstation @HydroCouple/officers
+
+# Revocations, detection rules, bot code, and workflows: the Executive Director.
+/awards/revoked.toml    @cbuahin
+/badges/                @cbuahin
+/recognition/           @cbuahin
+/tests/                 @cbuahin
+/.github/               @cbuahin

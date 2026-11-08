@@ -1,0 +1,79 @@
+name: Detect badges
+
+# Finds badge-worthy work and proposes it in the award pull request.
+# Proposing awards nothing: a badge reviewer's merge of that pull request does.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "First run: propose past badges, and don't notify anyone when merged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recognition-awards-branch
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v1
+        id: app
+        with:
+          app-id: ${{ vars.RECOGNITION_APP_ID }}
+          private-key: ${{ secrets.RECOGNITION_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Detect
+        env:
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          BACKFILL: ${{ inputs.backfill && '--backfill' || '' }}
+        run: |
+          python -m recognition detect --repo-dir . $BACKFILL \
+            --out-body "$RUNNER_TEMP/body.md" --out-summary "$RUNNER_TEMP/summary.json"
+
+      - name: Update the award pull request
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          BACKFILL: ${{ inputs.backfill }}
+        run: |
+          pending=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['pending'])" "$RUNNER_TEMP/summary.json")
+          pr=$(gh pr list --head awards/pending --state open --json number --jq '.[0].number // empty')
+          if [ "$pending" = "0" ]; then
+            if [ -n "$pr" ]; then
+              gh pr close "$pr" --delete-branch --comment "No badges are pending any more."
+            fi
+            echo "Nothing to propose."
+            exit 0
+          fi
+          git config user.name "hydrocouple-recognition[bot]"
+          git config user.email "hydrocouple-recognition[bot]@users.noreply.github.com"
+          git checkout -B awards/pending
+          git add awards CONTRIBUTORS.md
+          git commit -m "recognize: propose $pending badge(s)" || true
+          git push --force origin awards/pending
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file "$RUNNER_TEMP/body.md"
+          else
+            label=""
+            if [ "$BACKFILL" = "true" ]; then label="--label no-notify"; fi
+            gh pr create --base main --head awards/pending $label \
+              --title "Badge awards — $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"
+          fi

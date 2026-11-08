@@ -1,0 +1,67 @@
+name: Review commands
+
+# Applies /reject and /hold from a badge reviewer's comment on the award pull request.
+# The comment text is untrusted: it reaches Python only through an environment
+# variable and is never interpolated into a shell command.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recognition-awards-branch
+  cancel-in-progress: false
+
+jobs:
+  command:
+    if: >-
+      github.event.issue.pull_request &&
+      (startsWith(github.event.comment.body, '/reject') || startsWith(github.event.comment.body, '/hold'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v1
+        id: app
+        with:
+          app-id: ${{ vars.RECOGNITION_APP_ID }}
+          private-key: ${{ secrets.RECOGNITION_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: awards/pending
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply
+        env:
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ACTOR: ${{ github.event.comment.user.login }}
+          PR: ${{ github.event.issue.number }}
+          BACKFILL: ${{ contains(github.event.issue.labels.*.name, 'no-notify') && '--backfill' || '' }}
+        run: |
+          python -m recognition command --repo-dir . --actor "$ACTOR" --pr "$PR" $BACKFILL \
+            --out-body "$RUNNER_TEMP/body.md" --out-reply "$RUNNER_TEMP/reply.md"
+
+      - name: Push and reply
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ github.event.issue.number }}
+        run: |
+          [ -s "$RUNNER_TEMP/reply.md" ] || exit 0
+          git config user.name "hydrocouple-recognition[bot]"
+          git config user.email "hydrocouple-recognition[bot]@users.noreply.github.com"
+          git add awards CONTRIBUTORS.md
+          if ! git diff --cached --quiet; then
+            git commit -m "recognize: apply review commands"
+            git push origin awards/pending
+            gh pr edit "$PR" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/reply.md"

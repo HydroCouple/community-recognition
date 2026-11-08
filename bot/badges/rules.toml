@@ -1,0 +1,124 @@
+# Detection rules for the HydroCouple recognition bot.
+#
+# Changing this file changes who is proposed for badges, so changes are reviewed
+# by the Executive Director (see .github/CODEOWNERS). Which badges exist is decided by BADGES.md
+# in the engine repository, not here: a rule for a badge missing from BADGES.md
+# proposes nothing.
+#
+# Path patterns use shell-style matching, where * also matches across folders.
+
+[project]
+org = "HydroCouple"
+engine = "HydroCouple/openswmm.engine"
+lab = "HydroCouple/openswmm.lab"
+repos = ["HydroCouple/openswmm.engine", "HydroCouple/openswmm.lab"]
+badges_file = "BADGES.md"
+# x.y.0 releases mark release cycles (Base Flow, CCTV Crawl, Wet Weather Response).
+release_tag_pattern = '^v?\d+\.\d+\.0$'
+
+[teams]
+# Trunk rank and above: whose labels count toward badges.
+trunk_plus = ["trunk", "interceptor", "pumpstation", "officers"]
+# The Executive Director and the Chief Scientist (Datum acceptances).
+officers = ["officers"]
+# Badge reviewers, chosen by the Executive Director: who may approve the award
+# pull request and /reject or /hold proposals. Keep in step with .github/CODEOWNERS.
+approvers = ["recognition-reviewers"]
+
+[bots]
+# Accounts that never receive badges: AI coding assistants credited through
+# Co-authored-by lines, and service accounts. GitHub bot accounts are always skipped.
+ignore = ["Copilot", "copilot-swe-agent", "claude"]
+
+[aliases]
+# One person, several GitHub accounts: badges are recorded under the account on the right.
+wiesnerfriedman = "corinne-wf-home"
+
+# Contribution ----------------------------------------------------------------
+
+[rules.firstFlush]
+
+[rules.cipp]
+label = "bug"
+
+[rules.trenchless]
+label = "refactor"
+
+[rules.greenInfrastructure]
+label = "lid-gi"
+
+[rules.asBuilt]
+label = "docs-fix"
+
+[rules.baseFlow]
+consecutive_windows = 2
+
+# Verification & testing -------------------------------------------------------
+
+[rules.dyeTest]
+repo = "HydroCouple/openswmm.engine"
+# A new case directory in the manufactured benchmark suite. Confirm at the Phase 0 audit.
+paths = ["tests/benchmarks/manufactured/*"]
+
+[rules.smokeTest]
+label = "reproducer-confirmed"
+
+[rules.continuityError]
+labels = ["mass-balance", "stability"]
+require_label = "bug"
+
+[rules.leakDetection]
+label = "memory-leak"
+
+[rules.freeboard]
+label = "caught-pre-release"
+
+[rules.cctvCrawl]
+min_issues = 25
+
+# Documentation & teaching -----------------------------------------------------
+
+[rules.ratingCurve]
+repo = "HydroCouple/openswmm.lab"
+paths = ["notebooks/*.ipynb"]
+
+[rules.fieldGuide]
+repo = "HydroCouple/openswmm.lab"
+paths = ["notebooks/*.ipynb"]
+# A closed lab milestone whose title starts with this, holding the series' pull requests.
+milestone_prefix = "Tutorial series"
+min_tutorials = 3
+
+[rules.unitConversion]
+# The engine has no translation files yet. Turn on once there is a path to watch.
+enabled = false
+paths = []
+
+[rules.datum]
+label = "rfc-accepted"
+
+# Community --------------------------------------------------------------------
+
+[rules.ripple]
+min_replies = 1
+
+[rules.surcharge]
+min_participants = 10
+
+[rules.overflowEvent]
+label = "roadmap"
+
+[rules.wetWeatherResponse]
+min_answers = 3
+window_days = 7
+
+[rules.tributary]
+field = "Referred by"
+
+# Research, use & support ------------------------------------------------------
+
+[rules.rainGauge]
+repo = "HydroCouple/openswmm.engine"
+# Donated models and datasets. Confirm the corpus location at the Phase 0 audit.
+paths = ["tests/regression/data/*"]
+require_any = ["*LICENSE*", "*license*", "*.cff"]

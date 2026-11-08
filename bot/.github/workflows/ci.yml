@@ -1,0 +1,30 @@
+name: CI
+
+# Required status check for main. Runs the bot's tests and checks the
+# human-edited award files against the badge list in the engine's BADGES.md.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate award files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m recognition validate --repo-dir .

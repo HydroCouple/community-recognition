@@ -1,0 +1,42 @@
+name: Notify
+
+# After a badge reviewer merges an award pull request, comments once on each
+# pull request, issue, or discussion that earned a badge.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      github.event.pull_request.merged &&
+      github.event.pull_request.head.ref == 'awards/pending' &&
+      !contains(github.event.pull_request.labels.*.name, 'no-notify')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v1
+        id: app
+        with:
+          app-id: ${{ vars.RECOGNITION_APP_ID }}
+          private-key: ${{ secrets.RECOGNITION_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Comment on the evidence
+        env:
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          MERGE: ${{ github.event.pull_request.merge_commit_sha }}
+        run: python -m recognition notify --repo-dir . --merge "$MERGE"

@@ -1,0 +1,6 @@
+# People who have left the contributors table. To opt out, open a pull request
+# adding yourself. The bot then stops proposing badges for you and removes you
+# from CONTRIBUTORS.md.
+#
+# [[optout]]
+# login = "example-user"

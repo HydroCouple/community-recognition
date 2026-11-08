@@ -1,0 +1,24 @@
+# Badges proposed by people, for work the bot can't detect.
+#
+# Add an entry by pull request. Merging it doesn't award the badge: it puts the
+# badge in the next weekly award pull request for a badge reviewer to approve.
+#
+# Who may propose which badge (see BADGES.md):
+#   peakFlow          the Executive Director
+#   upstreamCredit    a Maintainer
+#   backwater         an Interceptor or above
+#   watershedMoment   an Interceptor or above
+#   downstreamEffect  a Trunk member or above
+#
+# Upstream Credit needs at least two evidence links: one showing the use of the
+# engine and one showing the attribution.
+#
+# [[award]]
+# login = "example-user"
+# badge = "upstreamCredit"
+# evidence = [
+#   "https://github.com/example-org/flood-tool",
+#   "https://github.com/example-org/flood-tool#acknowledgements",
+# ]
+# proposer = "corinne-wf-home"
+# note = "Flood screening tool built on the engine; README credits and cites openswmm.engine."
