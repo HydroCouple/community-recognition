@@ -45,7 +45,7 @@ def _setup(args, need_source=True):
     if args.badges:
         badges_text = Path(args.badges).read_text()
     else:
-        badges_text = source.file_text(config.engine, config.badges_file)
+        badges_text = source.file_text(config.engine, config.badges_file, config.engine_branch)
     return repo_dir, config, source, parse_badges(badges_text)
 
 

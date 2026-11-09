@@ -277,7 +277,13 @@ class GitHubSource:
     def team_members(self, slug):
         if slug not in self._teams:
             members = self.github.rest_pages(f"/orgs/{self.org}/teams/{slug}/members")
-            self._teams[slug] = {member["login"] for member in members or []}
+            if members is None:
+                # A 404 means the team doesn't exist or the token can't read org
+                # members. Returning no one would silently drop every label badge
+                # and refuse every reviewer, so stop instead.
+                raise RuntimeError(
+                    f"team {self.org}/{slug} not found, or the token lacks Members: read")
+            self._teams[slug] = {member["login"] for member in members}
         return self._teams[slug]
 
     def discussion(self, repo, number):
@@ -289,8 +295,8 @@ class GitHubSource:
         discussion = self.discussion(repo, number)
         return _login(discussion["author"]) if discussion else None
 
-    def file_text(self, repo, path):
-        content = self.github.rest("GET", f"/repos/{repo}/contents/{path}?ref=main")
+    def file_text(self, repo, path, ref="main"):
+        content = self.github.rest("GET", f"/repos/{repo}/contents/{path}?ref={ref}")
         if content is None:
-            raise RuntimeError(f"{path} not found in {repo}")
+            raise RuntimeError(f"{path} not found on {ref} in {repo}")
         return base64.b64decode(content["content"]).decode()

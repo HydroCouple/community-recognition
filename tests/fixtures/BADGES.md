@@ -24,8 +24,8 @@ The badge names come from stormwater field practice, and many of them happen to 
 **You never need to ask for a badge**, for yourself or for anyone else.
 
 1. **Found.** Most badges are found automatically by the project's recognition bot, from what happens on GitHub: a merged pull request, a discussion that drew replies, or a label a reviewer applied while triaging your issue. A few badges need a human judgement that no label can capture. Those are proposed by project members when they see the work.
-2. **Reviewed.** Each week, the bot gathers what it found into a single pull request in the [community repository](https://github.com/HydroCouple/community), with a link to the work behind every badge. A project Maintainer reviews it and checks the evidence.
-3. **Awarded.** Once approved, the badges appear in the [contributors table](https://github.com/HydroCouple/community/blob/main/CONTRIBUTORS.md), and the bot leaves a short note of congratulations on the pull request, issue, or discussion that earned each one.
+2. **Reviewed.** Each week, the bot gathers what it found into a single pull request in the [community repository](https://github.com/HydroCouple/community-recognition), with a link to the work behind every badge. A project Maintainer reviews it and checks the evidence.
+3. **Awarded.** Once approved, the badges appear in the [contributors table](https://github.com/HydroCouple/community-recognition/blob/main/CONTRIBUTORS.md), and the bot leaves a short note of congratulations on the pull request, issue, or discussion that earned each one.
 4. **Celebrated.** Every badge awarded since the last [Confluence](./LADDER.md#the-confluence) is read out at the next one.
 
 A few details:
@@ -142,7 +142,7 @@ Please don't apply a badge label to your own issue or pull request. The bot igno
 
 ## Opting out, corrections, and removal
 
-- **Opting out.** If you'd rather not appear in the contributors table, open a pull request adding yourself to `awards/optout.toml` in the [community repository](https://github.com/HydroCouple/community). The bot will stop proposing badges for you.
+- **Opting out.** If you'd rather not appear in the contributors table, open a pull request adding yourself to `awards/optout.toml` in the [community repository](https://github.com/HydroCouple/community-recognition). The bot will stop proposing badges for you.
 - **Something missing or wrong?** Please open an issue in the community repository. A missed badge usually means a detection rule needs adjusting, and fixing the rule credits everyone it missed.
 - **Removal.** A badge is removed only in the rare case of fabricated evidence or a Code of Conduct violation, by decision of the Executive Director, recorded publicly. Badges record what was done, so they are not removed because circumstances change later.
 
