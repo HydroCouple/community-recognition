@@ -11,7 +11,11 @@
 org = "HydroCouple"
 engine = "HydroCouple/openswmm.engine"
 lab = "HydroCouple/openswmm.lab"
-repos = ["HydroCouple/openswmm.engine", "HydroCouple/openswmm.lab"]
+# Engine only for now. Add the lab here, and turn on ratingCurve and fieldGuide, once
+# the App is installed on openswmm.lab.
+repos = ["HydroCouple/openswmm.engine"]
+# The engine's default branch, where BADGES.md lives.
+engine_branch = "develop"
 badges_file = "BADGES.md"
 # x.y.0 releases mark release cycles (Base Flow, CCTV Crawl, Wet Weather Response).
 release_tag_pattern = '^v?\d+\.\d+\.0$'
@@ -79,10 +83,14 @@ min_issues = 25
 # Documentation & teaching -----------------------------------------------------
 
 [rules.ratingCurve]
+# Turn on when openswmm.lab is added to repos.
+enabled = false
 repo = "HydroCouple/openswmm.lab"
 paths = ["notebooks/*.ipynb"]
 
 [rules.fieldGuide]
+# Turn on when openswmm.lab is added to repos.
+enabled = false
 repo = "HydroCouple/openswmm.lab"
 paths = ["notebooks/*.ipynb"]
 # A closed lab milestone whose title starts with this, holding the series' pull requests.

@@ -2,6 +2,9 @@
 # code-owner review, so these lines decide who must approve each change.
 # Under the Foundation's Bylaws (Section 8.1), the Community Recognition
 # Framework is within the Executive Director's authority.
+#
+# Every person and team named here needs write access to this repository.
+# Without it, GitHub ignores the line and no code-owner review is required.
 
 # Default: the Executive Director.
 *                       @cbuahin

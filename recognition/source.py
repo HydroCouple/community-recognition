@@ -24,9 +24,9 @@ discussions(repo) -> [{
     "answer": {"author", "created_at", "chosen_by"} | None,
 }]
 release_tags(repo) -> [{"name", "date"}]
-team_members(slug) -> {login}
+team_members(slug) -> {login}             # raises if the team doesn't exist
 discussion_author(repo, number) -> login | None
-file_text(repo, path) -> str
+file_text(repo, path, ref) -> str
 """
 
 
@@ -49,7 +49,10 @@ class FixtureSource:
         return self.data.get("tags", {}).get(repo, [])
 
     def team_members(self, slug):
-        return set(self.data.get("teams", {}).get(slug, []))
+        teams = self.data.get("teams", {})
+        if slug not in teams:
+            raise RuntimeError(f"team {slug} not found")
+        return set(teams[slug])
 
     def discussion_author(self, repo, number):
         for discussion in self.discussions(repo):
@@ -57,5 +60,5 @@ class FixtureSource:
                 return discussion["author"]
         return None
 
-    def file_text(self, repo, path):
+    def file_text(self, repo, path, ref="main"):
         return self.data["files"][f"{repo}:{path}"]

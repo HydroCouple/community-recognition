@@ -26,6 +26,10 @@ class Config:
         return self.data["project"]["repos"]
 
     @property
+    def engine_branch(self):
+        return self.data["project"].get("engine_branch", "main")
+
+    @property
     def badges_file(self):
         return self.data["project"].get("badges_file", "BADGES.md")
 
@@ -35,7 +39,7 @@ class Config:
 
     @property
     def badges_url(self):
-        return f"https://github.com/{self.engine}/blob/main/{self.badges_file}"
+        return f"https://github.com/{self.engine}/blob/{self.engine_branch}/{self.badges_file}"
 
     def teams(self, name):
         return self.data["teams"][name]
