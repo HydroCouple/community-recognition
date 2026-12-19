@@ -16,6 +16,7 @@ query($owner: String!, $name: String!, $cursor: String) {
       pageInfo { hasNextPage endCursor }
       nodes {
         number url mergedAt body
+        mergeCommit { oid }
         author { login __typename }
         labels(first: 30) { nodes { name } }
         milestone { number title state url }
@@ -197,6 +198,7 @@ class GitHubSource:
                 "url": node["url"],
                 "author": author,
                 "merged_at": node["mergedAt"],
+                "merge_commit": (node.get("mergeCommit") or {}).get("oid"),
                 "body": node["body"] or "",
                 "labels": [label["name"] for label in node["labels"]["nodes"]],
                 "label_events": [

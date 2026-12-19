@@ -56,6 +56,11 @@ class Config:
         """The account a person's badges are recorded under."""
         return self.aliases.get(login.lower(), login)
 
+    @property
+    def reported_by_field(self):
+        """The issue-body field naming who an issue was filed for (empty to turn it off)."""
+        return self.data.get("issues", {}).get("reported_by_field", "Reported by")
+
     def rule(self, key):
         return self.data.get("rules", {}).get(key, {})
 

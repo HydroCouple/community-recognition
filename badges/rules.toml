@@ -34,6 +34,12 @@ approvers = ["recognition-reviewers"]
 # Co-authored-by lines, and service accounts. GitHub bot accounts are always skipped.
 ignore = ["Copilot", "copilot-swe-agent", "claude"]
 
+[issues]
+# An issue filed for someone else names them on its own line, for example
+# "Reported by: @handle". Issue badges (Smoke Test, Continuity Error, Leak
+# Detection, Freeboard) then go to that person, not to whoever opened the issue.
+reported_by_field = "Reported by"
+
 [aliases]
 # One person, several GitHub accounts: badges are recorded under the account on the right.
 wiesnerfriedman = "corinne-wf-home"

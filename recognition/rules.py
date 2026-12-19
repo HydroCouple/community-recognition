@@ -215,6 +215,23 @@ def field_guide(ctx, rule):
 
 # Issues ---------------------------------------------------------------------
 
+def reporter(ctx, issue):
+    """Who an issue's badges go to.
+
+    An issue filed for someone else names them on its own line, for example
+    "Reported by: @handle" (the field is set in [issues] in rules.toml). Without
+    that line, the person who opened the issue is the reporter.
+    """
+    field = ctx.config.reported_by_field
+    if field:
+        match = re.search(rf"^\s*{re.escape(field)}:\s*@([A-Za-z0-9-]+(?:\[bot\])?)",
+                          issue.get("body") or "",
+                          re.IGNORECASE | re.MULTILINE)
+        if match:
+            return match.group(1)
+    return issue["author"]
+
+
 def labeled_issue(badge):
     def rule_fn(ctx, rule):
         labels = rule.get("labels") or [rule["label"]]
@@ -222,15 +239,20 @@ def labeled_issue(badge):
         candidates = []
         for repo in ctx.config.repos:
             for issue in ctx.issues(repo):
-                if ctx.is_bot(issue["author"]):
+                person = reporter(ctx, issue)
+                if ctx.is_bot(person):
                     continue
                 if rule.get("require_label") and rule["require_label"] not in issue["labels"]:
                     continue
-                event = qualifying_label(ctx, issue, labels, group, exclude=[issue["author"]])
+                # Neither the reporter nor the person who filed for them may apply the label.
+                event = qualifying_label(ctx, issue, labels, group,
+                                         exclude=[issue["author"], person])
                 if event:
-                    candidates.append(Candidate(
-                        issue["author"], badge, issue["url"], badge, event["created_at"],
-                        f"label `{event['label']}` by @{event['actor']}"))
+                    note = f"label `{event['label']}` by @{event['actor']}"
+                    if person.lower() != issue["author"].lower():
+                        note += f"; filed by @{issue['author']} for @{person}"
+                    candidates.append(Candidate(person, badge, issue["url"], badge,
+                                                event["created_at"], note))
         return candidates
     return rule_fn
 

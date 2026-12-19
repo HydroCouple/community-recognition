@@ -5,6 +5,7 @@
   notify    comment on the work behind newly awarded badges
   scroll    list badges awarded between two dates
   validate  check the human-edited award files
+  authors   regenerate the engine's AUTHORS.md from its commit record
 """
 
 import argparse
@@ -17,6 +18,7 @@ from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
+from recognition import authors as author_list
 from recognition import commands as review
 from recognition import notify as notifier
 from recognition import scroll as scroller
@@ -201,6 +203,28 @@ def cmd_validate(args):
     return 1 if problems else 0
 
 
+def cmd_authors(args):
+    config = load_config(Path(args.repo_dir) / "badges" / "rules.toml")
+    if args.fixtures:
+        source = FixtureSource(json.loads(Path(args.fixtures).read_text()))
+    else:
+        source = GitHubSource(GitHub(), config.org)
+    result = author_list.build(args.engine, config, source, args.rev)
+    for warning in result.warnings:
+        print(f"warning: {warning}", file=sys.stderr)
+    changed = author_list.write(args.engine, result, check=args.check)
+    counts = (f"{sum(len(people) for _, people in result.roles)} with roles, "
+              f"{len(result.contributors)} contributors")
+    if args.check:
+        if changed:
+            print(f"out of date: {', '.join(changed)} ({counts}); run without --check")
+            return 1
+        print(f"ok: up to date ({counts})")
+        return 0
+    print(f"{counts}; updated: {', '.join(changed) if changed else 'nothing'}")
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="recognition")
     common = argparse.ArgumentParser(add_help=False)
@@ -242,6 +266,15 @@ def build_parser():
 
     validate_p = sub.add_parser("validate", parents=[common])
     validate_p.set_defaults(func=cmd_validate)
+
+    authors_p = sub.add_parser("authors", help="regenerate the engine's AUTHORS.md")
+    authors_p.add_argument("--repo-dir", default=".", help="this repository (for badges/rules.toml)")
+    authors_p.add_argument("--engine", required=True, help="a checkout of openswmm.engine")
+    authors_p.add_argument("--rev", default="HEAD", help="the release being prepared")
+    authors_p.add_argument("--fixtures", help="read pull requests from a JSON file instead of the API")
+    authors_p.add_argument("--check", action="store_true",
+                           help="change nothing; exit 1 if a generated block is out of date")
+    authors_p.set_defaults(func=cmd_authors)
     return parser
 
 

@@ -44,6 +44,21 @@ python -m recognition scroll --since 2027-03-01 --until 2027-09-01 --out scroll.
 
 The award date is the date the approving merge reached `main`, taken from git history.
 
+### The engine's AUTHORS.md
+
+The bot also generates the engine's `AUTHORS.md`, the record of everyone whose work has been merged (CONTRIBUTING.md section 5 in the engine). It isn't part of the weekly cycle: the release manager runs it at each release and commits the result to the engine by hand, so the bot still never writes to the engine.
+
+```sh
+GITHUB_TOKEN=... python -m recognition authors --engine ../openswmm.engine           # fill the GENERATED blocks
+GITHUB_TOKEN=... python -m recognition authors --engine ../openswmm.engine --check   # exit 1 if they're out of date
+```
+
+People are identified and listed by GitHub username, and no email address is read or recorded. A contributor is the author or a co-author of a merged pull request whose merge commit is in the engine checkout's `HEAD` (or `--rev`), so fetch first. Co-authors are the `Co-authored-by` trailers GitHub links to an account, as for badges. The engine's `authors.toml` adds credit for work merged under someone else's commit or outside a pull request, and its `ROSTER.md` gives the roles. Accounts in `[bots]` here are left out, and `[aliases]` applies, so AUTHORS.md and the badges agree on who is who. The command warns about anyone without a row in `CLA-SIGNATORIES.md`.
+
+### Issues filed for someone else
+
+An issue opened for the person who found the problem names them on its own line: `Reported by: @handle` (the field is set under `[issues]` in `badges/rules.toml`). Issue badges then go to that person, and neither they nor the person who filed the issue may apply the badge label.
+
 ---
 
 ## Running locally
