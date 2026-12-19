@@ -1,7 +1,8 @@
 # Owners of the community repository. Branch protection on main requires a
 # code-owner review, so these lines decide who must approve each change.
 # Under the Foundation's Bylaws (Section 8.1), the Community Recognition
-# Framework is within the Executive Director's authority.
+# Framework is within the Executive Director's authority, exercised directly and
+# through the Maintainers.
 #
 # Every person and team named here needs write access to this repository.
 # Without it, GitHub ignores the line and no code-owner review is required.
@@ -18,8 +19,8 @@
 
 # Human-proposed badges and opt-outs: any Maintainer may approve. An opt-out
 # PR must come from the person opting out.
-/awards/manual.toml     @HydroCouple/pumpstation @HydroCouple/officers
-/awards/optout.toml     @HydroCouple/pumpstation @HydroCouple/officers
+/awards/manual.toml     @HydroCouple/maintainers
+/awards/optout.toml     @HydroCouple/maintainers
 
 # Revocations, detection rules, bot code, and workflows: the Executive Director.
 /awards/revoked.toml    @cbuahin

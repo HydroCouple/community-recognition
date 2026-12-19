@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BADGES_MD = ROOT / "tests" / "fixtures" / "BADGES.md"
 ENGINE = "HydroCouple/openswmm.engine"
 LAB = "HydroCouple/openswmm.lab"
-TEAMS = {"trunk": ["triager"], "interceptor": [], "pumpstation": [], "officers": ["officer"],
+TEAMS = {"maintainers": ["triager"], "executive-director": ["lead"],
          "recognition-reviewers": ["reviewer"]}
 T0 = "2026-03-01T00:00:00Z"
 

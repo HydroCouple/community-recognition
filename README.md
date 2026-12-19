@@ -17,7 +17,7 @@ The bot proposes badges, and people award them. A badge reviewer approves each w
 3. **Award.** A badge reviewer merges the pull request.
 4. **Congratulate** (`.github/workflows/notify.yml`). After the merge, the bot leaves one note of congratulations on each pull request, issue, or discussion that earned a badge. Pull requests labelled `no-notify`, such as the first catch-up run, are skipped.
 
-Badge reviewers are the members of the `recognition-reviewers` team. Under the Foundation's Bylaws, the Community Recognition Framework is within the Executive Director's authority, so the Executive Director decides who is on the team.
+Badge reviewers are the members of the `recognition-reviewers` team. Under the Foundation's Bylaws (Section 8.1), the Community Recognition Framework is within the Executive Director's authority, exercised directly and through the Maintainers, so the Executive Director decides who is on the team. In the engine's CONTRIBUTING.md, the same authority is the Technical Manager's.
 
 ### Files
 
@@ -36,7 +36,7 @@ The list of badges lives in the engine's `BADGES.md`, and the bot proposes only 
 
 ### The badge scroll
 
-To list the badges awarded between two Confluences:
+To list the badges awarded between two dates, such as two releases:
 
 ```sh
 python -m recognition scroll --since 2027-03-01 --until 2027-09-01 --out scroll.md
@@ -78,7 +78,7 @@ GITHUB_TOKEN=... python -m recognition detect --repo-dir . --out-body body.md   
 
 These steps need the organization's infrastructure scope. They follow the adoption of the Community Recognition Framework and the merge of `BADGES.md` into the engine's default branch, `develop` (set by `engine_branch` in `badges/rules.toml`).
 
-1. **Teams.** Create `officers` (the Executive Director and the Chief Scientist), `pumpstation`, `interceptor`, `trunk`, and `recognition-reviewers`. The bot reads them to check who applied a label and who may approve badges, and it stops with an error if one is missing. `pumpstation`, `interceptor`, and `trunk` may be empty. Give `@cbuahin`, `officers`, `recognition-reviewers`, and `pumpstation` write access to this repository; `.github/CODEOWNERS` lines naming anyone without write access are ignored.
+1. **Teams.** Create `maintainers` (the Maintainers in the engine's `ROSTER.md`), `executive-director` (@cbuahin), and `recognition-reviewers` (chosen by the Executive Director). The bot reads them to check who applied a label and who may approve badges, and it stops with an error if one is missing. Give `@cbuahin`, `maintainers`, and `recognition-reviewers` write access to this repository; `.github/CODEOWNERS` lines naming anyone without write access are ignored.
 2. **GitHub App.** Create an organization-owned App named `hydrocouple-recognition`, with no webhook, and these permissions:
    - Repository: Contents (read and write), Pull requests (read and write), Issues (read and write), Discussions (read and write), Metadata (read).
    - Organization: Members (read).
@@ -105,7 +105,7 @@ These steps need the organization's infrastructure scope. They follow the adopti
 
 ## Known limits
 
-- **Team membership is checked when the bot runs.** GitHub keeps no membership history, so a label applied by someone who has since left the Trunk team no longer counts.
+- **Team membership is checked when the bot runs.** GitHub keeps no membership history, so a label applied by someone who has since left the maintainers team no longer counts.
 - **Very large items are truncated.** The bot reads the first 100 changed files in a pull request, the first 50 label events, and the first 100 comments in a discussion, each with up to 50 replies.
 - **Full history every run.** Each run rescans everything. That's fine at the project's current size; if API rate limits become a problem, an incremental lookback can be added.
 - **Who may propose which badge** in `awards/manual.toml` is checked through code-owner review of that file, not in code.

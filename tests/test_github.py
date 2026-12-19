@@ -22,17 +22,17 @@ class FakeGitHub:
 
 class TeamMembers(unittest.TestCase):
     def test_reads_members(self):
-        github = FakeGitHub({"/orgs/HydroCouple/teams/officers/members": [{"login": "caleb"}]})
-        self.assertEqual(GitHubSource(github, "HydroCouple").team_members("officers"), {"caleb"})
+        github = FakeGitHub({"/orgs/HydroCouple/teams/executive-director/members": [{"login": "caleb"}]})
+        self.assertEqual(GitHubSource(github, "HydroCouple").team_members("executive-director"), {"caleb"})
 
     def test_missing_team_stops_instead_of_returning_no_one(self):
         source = GitHubSource(FakeGitHub({}), "HydroCouple")
-        with self.assertRaisesRegex(RuntimeError, "HydroCouple/trunk not found"):
-            source.team_members("trunk")
+        with self.assertRaisesRegex(RuntimeError, "HydroCouple/maintainers not found"):
+            source.team_members("maintainers")
 
     def test_empty_team_is_fine(self):
-        github = FakeGitHub({"/orgs/HydroCouple/teams/trunk/members": []})
-        self.assertEqual(GitHubSource(github, "HydroCouple").team_members("trunk"), set())
+        github = FakeGitHub({"/orgs/HydroCouple/teams/maintainers/members": []})
+        self.assertEqual(GitHubSource(github, "HydroCouple").team_members("maintainers"), set())
 
 
 class EngineBranch(unittest.TestCase):

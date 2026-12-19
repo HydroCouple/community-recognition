@@ -6,9 +6,9 @@
 # Who may propose which badge (see BADGES.md):
 #   peakFlow          the Executive Director
 #   upstreamCredit    a Maintainer
-#   backwater         an Interceptor or above
-#   watershedMoment   an Interceptor or above
-#   downstreamEffect  a Trunk member or above
+#   backwater         a Maintainer
+#   watershedMoment   a Maintainer
+#   downstreamEffect  a Maintainer
 #
 # Upstream Credit needs at least two evidence links: one showing the use of the
 # engine and one showing the attribution.
@@ -20,5 +20,5 @@
 #   "https://github.com/example-org/flood-tool",
 #   "https://github.com/example-org/flood-tool#acknowledgements",
 # ]
-# proposer = "corinne-wf-home"
+# proposer = "example-maintainer"
 # note = "Flood screening tool built on the engine; README credits and cites openswmm.engine."

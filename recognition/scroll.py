@@ -1,4 +1,4 @@
-"""The badge scroll: every badge awarded between two dates, for the Confluence.
+"""The badge scroll: every badge awarded between two dates, such as two releases.
 
 The award date is the date the approving merge reached main, read from git
 history, so it doesn't depend on anything the bot wrote.

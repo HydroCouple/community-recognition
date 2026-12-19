@@ -3,7 +3,7 @@
 Each rule returns Candidates. A rule never decides an award; a badge reviewer
 does, by merging the weekly award pull request.
 
-Labels count only when applied by a member of a Trunk-or-above team who is not
+Labels count only when applied by a member of the maintainers team who is not
 the person the badge would go to. Membership is checked as it stands at run
 time, because GitHub does not keep team-membership history.
 """
@@ -80,7 +80,7 @@ def recipients(ctx, pull):
     return [login for login in dict.fromkeys(people) if not ctx.is_bot(login)]
 
 
-def qualifying_label(ctx, item, labels, group="trunk_plus", exclude=()):
+def qualifying_label(ctx, item, labels, group="maintainers", exclude=()):
     """The earliest event applying one of `labels` by a member of `group`.
 
     The label must still be on the item, and the person who applied it must not
@@ -235,7 +235,7 @@ def reporter(ctx, issue):
 def labeled_issue(badge):
     def rule_fn(ctx, rule):
         labels = rule.get("labels") or [rule["label"]]
-        group = rule.get("labeled_by", "trunk_plus")
+        group = rule.get("labeled_by", "maintainers")
         candidates = []
         for repo in ctx.config.repos:
             for issue in ctx.issues(repo):
@@ -288,7 +288,8 @@ def datum(ctx, rule):
     candidates = []
     for repo in ctx.config.repos:
         for issue in ctx.issues(repo):
-            event = qualifying_label(ctx, issue, [rule["label"]], "officers")
+            event = qualifying_label(ctx, issue, [rule["label"]],
+                                     rule.get("labeled_by", "executive_director"))
             if not event:
                 continue
             linked = list(_linked_discussions(ctx, issue["body"]))

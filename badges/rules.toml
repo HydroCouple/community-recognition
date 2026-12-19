@@ -21,10 +21,12 @@ badges_file = "BADGES.md"
 release_tag_pattern = '^v?\d+\.\d+\.0$'
 
 [teams]
-# Trunk rank and above: whose labels count toward badges.
-trunk_plus = ["trunk", "interceptor", "pumpstation", "officers"]
-# The Executive Director and the Chief Scientist (Datum acceptances).
-officers = ["officers"]
+# Maintainers (the engine's ROSTER.md): whose labels count toward badges.
+maintainers = ["maintainers", "executive-director"]
+# The Executive Director, who holds technical authority, including the Community
+# Recognition Framework, under the Bylaws (Section 8.1), and accepts formulation
+# proposals for prototyping (Datum; the engine's CONTRIBUTING.md section 15).
+executive_director = ["executive-director"]
 # Badge reviewers, chosen by the Executive Director: who may approve the award
 # pull request and /reject or /hold proposals. Keep in step with .github/CODEOWNERS.
 approvers = ["recognition-reviewers"]
@@ -110,6 +112,7 @@ paths = []
 
 [rules.datum]
 label = "rfc-accepted"
+labeled_by = "executive_director"
 
 # Community --------------------------------------------------------------------
 

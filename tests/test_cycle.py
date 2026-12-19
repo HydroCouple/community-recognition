@@ -114,7 +114,7 @@ class WeeklyCycle(unittest.TestCase):
         self.assertEqual(validate(self.repo, vocab), [])
         (self.repo / "awards/manual.toml").write_text(
             '[[award]]\nlogin = "x"\nbadge = "upstreamCredit"\n'
-            'evidence = "https://example.org/tool"\nproposer = "officer"\n'
+            'evidence = "https://example.org/tool"\nproposer = "lead"\n'
             '[[award]]\nlogin = "y"\nbadge = "madeUp"\nevidence = "https://e.org"\nproposer = "s"\n')
         problems = validate(self.repo, vocab)
         self.assertEqual(len(problems), 2)
