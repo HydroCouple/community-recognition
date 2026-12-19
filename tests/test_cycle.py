@@ -35,6 +35,10 @@ class WeeklyCycle(unittest.TestCase):
         self.repo.mkdir()
         for name in ("badges", "awards"):
             shutil.copytree(ROOT / name, self.repo / name)
+        # Start with no awards. This repository's own award files hold real records,
+        # and on the award branch its pending proposals, which the cycle doesn't expect.
+        for path in (self.repo / "awards").iterdir():
+            path.write_text("")
         shutil.copy(ROOT / "CONTRIBUTORS.md", self.repo)
         git(self.repo, "init", "-q", "-b", "main")
         git(self.repo, "config", "user.email", "test@example.com")
