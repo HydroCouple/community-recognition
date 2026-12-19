@@ -1,0 +1,12 @@
+{"badge": "firstFlush", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/pull/63", "login": "cbuahin", "occurred_at": "2026-05-09T01:54:32Z", "rule": "firstFlush"}
+{"badge": "firstFlush", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/pull/57", "login": "corinne-wf-home", "occurred_at": "2026-04-16T10:20:03Z", "rule": "firstFlush"}
+{"badge": "firstFlush", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/pull/103", "login": "ddspot", "occurred_at": "2026-07-17T20:21:40Z", "rule": "firstFlush"}
+{"badge": "firstFlush", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/pull/244", "login": "gpt-cmdr", "occurred_at": "2026-12-09T23:25:24Z", "rule": "firstFlush"}
+{"badge": "firstFlush", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/pull/241", "login": "mathieudseguin", "occurred_at": "2026-12-06T19:53:10Z", "rule": "firstFlush"}
+{"badge": "cipp", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/pull/77", "login": "cbuahin", "occurred_at": "2026-05-28T10:30:32Z", "rule": "cipp"}
+{"badge": "cipp", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/pull/213", "login": "corinne-wf-home", "occurred_at": "2026-11-23T11:17:14Z", "rule": "cipp"}
+{"badge": "dyeTest", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/pull/69", "login": "corinne-wf-home", "occurred_at": "2026-06-14T17:30:55Z", "rule": "dyeTest"}
+{"badge": "cctvCrawl", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/issues/162", "login": "cbuahin", "note": "58 issues triaged in one release cycle", "occurred_at": "2026-10-29T06:04:39Z", "rule": "cctvCrawl"}
+{"badge": "ripple", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/discussions/118", "login": "dickinsonre", "occurred_at": "2026-07-23T14:11:45Z", "rule": "ripple"}
+{"badge": "ripple", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/discussions/198", "login": "MayureshPadalkar", "occurred_at": "2026-11-01T13:02:00Z", "rule": "ripple"}
+{"badge": "ripple", "detected_at": "2026-12-19", "evidence": "https://github.com/HydroCouple/openswmm.engine/discussions/151", "login": "razaali10", "occurred_at": "2026-08-27T03:39:28Z", "rule": "ripple"}
