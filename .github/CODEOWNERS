@@ -10,7 +10,8 @@
 *                       @cbuahin
 
 # Award pull requests (bot-written records): badge reviewers, a team whose
-# membership the Executive Director sets.
+# membership the Executive Director sets with the Chief Scientist, a reviewer by
+# office.
 /awards/log.jsonl       @HydroCouple/recognition-reviewers
 /awards/rejected.jsonl  @HydroCouple/recognition-reviewers
 /awards/held.jsonl      @HydroCouple/recognition-reviewers

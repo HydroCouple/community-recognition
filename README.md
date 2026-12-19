@@ -17,7 +17,7 @@ The bot proposes badges, and people award them. A badge reviewer approves each w
 3. **Award.** A badge reviewer merges the pull request.
 4. **Congratulate** (`.github/workflows/notify.yml`). After the merge, the bot leaves one note of congratulations on each pull request, issue, or discussion that earned a badge. Pull requests labelled `no-notify`, such as the first catch-up run, are skipped.
 
-Badge reviewers are the members of the `recognition-reviewers` team. Under the Foundation's Bylaws, the Community Recognition Framework is within the Executive Director's authority, so the Executive Director decides who is on the team.
+Badge reviewers are the members of the `recognition-reviewers` team; the Chief Scientist is one by office. Under the Foundation's Bylaws (Section 8.1), the Community Recognition Framework is within the Executive Director's authority, exercised directly and through the Maintainers. The Executive Director therefore decides who is on the bot's teams, together with the Chief Scientist, a Maintainer by office (Section 4.5); the Executive Director has the final say.
 
 ### Files
 
@@ -78,7 +78,7 @@ GITHUB_TOKEN=... python -m recognition detect --repo-dir . --out-body body.md   
 
 These steps need the organization's infrastructure scope. They follow the adoption of the Community Recognition Framework and the merge of `BADGES.md` into the engine's default branch, `develop` (set by `engine_branch` in `badges/rules.toml`).
 
-1. **Teams.** Create `executive-director` (the Executive Director), `pumpstation`, `interceptor`, `trunk`, and `recognition-reviewers`. The bot reads them to check who applied a label and who may approve badges, and it stops with an error if one is missing. `pumpstation`, `interceptor`, and `trunk` may be empty. Give `@cbuahin`, `executive-director`, `recognition-reviewers`, and `pumpstation` write access to this repository; `.github/CODEOWNERS` lines naming anyone without write access are ignored.
+1. **Teams.** Create `executive-director` (the Executive Director and the Chief Scientist), `pumpstation`, `interceptor`, `trunk`, and `recognition-reviewers` (the Chief Scientist and the other badge reviewers). The bot reads them to check who applied a label and who may approve badges, and it stops with an error if one is missing. `pumpstation`, `interceptor`, and `trunk` may be empty. Give `@cbuahin`, `executive-director`, `recognition-reviewers`, and `pumpstation` write access to this repository; `.github/CODEOWNERS` lines naming anyone without write access are ignored.
 2. **GitHub App.** Create an organization-owned App named `hydrocouple-recognition`, with no webhook, and these permissions:
    - Repository: Contents (read and write), Pull requests (read and write), Issues (read and write), Discussions (read and write), Metadata (read).
    - Organization: Members (read).
