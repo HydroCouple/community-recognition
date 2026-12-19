@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BADGES_MD = ROOT / "tests" / "fixtures" / "BADGES.md"
 ENGINE = "HydroCouple/openswmm.engine"
 LAB = "HydroCouple/openswmm.lab"
-TEAMS = {"trunk": ["triager"], "interceptor": [], "pumpstation": [], "officers": ["officer"],
+TEAMS = {"trunk": ["triager"], "interceptor": [], "pumpstation": [], "executive-director": ["lead"],
          "recognition-reviewers": ["reviewer"]}
 T0 = "2026-03-01T00:00:00Z"
 
@@ -29,14 +29,14 @@ def label(name, actor, at="2026-03-02T00:00:00Z"):
 
 
 def pull(number, author, merged_at=T0, repo=ENGINE, labels=(), label_events=(), files=(),
-         closing=(), coauthors=(), body="", milestone=None):
+         closing=(), coauthors=(), body="", milestone=None, merge_commit=None):
     return {
         "repo": repo, "number": number, "author": author, "merged_at": merged_at,
         "url": f"https://github.com/{repo}/pull/{number}", "body": body,
         "labels": list(labels), "label_events": list(label_events),
         "files": [{"path": path, "change": change} for path, change in files],
         "closing_issue_labels": [list(labels_) for labels_ in closing],
-        "coauthors": list(coauthors), "milestone": milestone,
+        "coauthors": list(coauthors), "milestone": milestone, "merge_commit": merge_commit,
     }
 
 

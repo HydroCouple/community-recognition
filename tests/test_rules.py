@@ -108,6 +108,19 @@ class IssueRules(unittest.TestCase):
         ])
         self.assertEqual(found(result), {("alice", "continuityError")})
 
+    def test_reported_by_credits_the_person_an_issue_was_filed_for(self):
+        events = [label("reproducer-confirmed", "triager")]
+        filed = "Found by Mitch.\n\nReported by: @mitch"
+        result = run("smokeTest", issues=[
+            issue(1, "officer", ["reproducer-confirmed"], events, body=filed),
+            issue(2, "triager", ["reproducer-confirmed"], events, body="Reported by: @carol"),
+            issue(3, "alice", ["reproducer-confirmed"], events,
+                  body="Reported by: @dependabot[bot]"),
+        ])
+        # Issue 2 was filed by the labeller, so it doesn't count; issue 3 names a bot.
+        self.assertEqual(found(result), {("mitch", "smokeTest")})
+        self.assertIn("filed by @officer for @mitch", result[0].note)
+
     def test_cctv_crawl_counts_issues_in_one_release_window(self):
         triage = lambda: [{"type": "LabeledEvent", "actor": "triager",
                            "created_at": "2026-04-01T00:00:00Z"}]
@@ -116,12 +129,12 @@ class IssueRules(unittest.TestCase):
         self.assertEqual(found(result), {("triager", "cctvCrawl")})
         self.assertEqual(found(run("cctvCrawl", issues=enough[:24])), set())
 
-    def test_datum_credits_the_linked_proposal_author_when_an_officer_accepts(self):
+    def test_datum_credits_the_linked_proposal_author_when_the_executive_director_accepts(self):
         link = f"Accepted: https://github.com/{ENGINE}/discussions/7"
         result = run("datum",
                      discussions=[discussion(7, "proposer")],
-                     issues=[issue(1, "officer", ["rfc-accepted"],
-                                   [label("rfc-accepted", "officer")], body=link),
+                     issues=[issue(1, "lead", ["rfc-accepted"],
+                                   [label("rfc-accepted", "lead")], body=link),
                              issue(2, "bob", ["rfc-accepted"],
                                    [label("rfc-accepted", "triager")], body=link)])
         self.assertEqual(found(result), {("proposer", "datum")})

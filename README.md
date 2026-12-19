@@ -17,7 +17,7 @@ The bot proposes badges, and people award them. A badge reviewer approves each w
 3. **Award.** A badge reviewer merges the pull request.
 4. **Congratulate** (`.github/workflows/notify.yml`). After the merge, the bot leaves one note of congratulations on each pull request, issue, or discussion that earned a badge. Pull requests labelled `no-notify`, such as the first catch-up run, are skipped.
 
-Badge reviewers are the members of the `recognition-reviewers` team. Under the Foundation's Bylaws, the Community Recognition Framework is within the Executive Director's authority, so the Executive Director decides who is on the team.
+Badge reviewers are the members of the `recognition-reviewers` team; the Chief Scientist is one by office. Under the Foundation's Bylaws (Section 8.1), the Community Recognition Framework is within the Executive Director's authority, exercised directly and through the Maintainers. The Executive Director therefore decides who is on the bot's teams, together with the Chief Scientist, a Maintainer by office (Section 4.5); the Executive Director has the final say.
 
 ### Files
 
@@ -44,6 +44,21 @@ python -m recognition scroll --since 2027-03-01 --until 2027-09-01 --out scroll.
 
 The award date is the date the approving merge reached `main`, taken from git history.
 
+### The engine's AUTHORS.md
+
+The bot also generates the engine's `AUTHORS.md`, the record of everyone whose work has been merged (CONTRIBUTING.md section 5 in the engine). It isn't part of the weekly cycle: the release manager runs it at each release and commits the result to the engine by hand, so the bot still never writes to the engine.
+
+```sh
+GITHUB_TOKEN=... python -m recognition authors --engine ../openswmm.engine           # fill the GENERATED blocks
+GITHUB_TOKEN=... python -m recognition authors --engine ../openswmm.engine --check   # exit 1 if they're out of date
+```
+
+People are identified and listed by GitHub username, and no email address is read or recorded. A contributor is the author or a co-author of a merged pull request whose merge commit is in the engine checkout's `HEAD` (or `--rev`), so fetch first. Co-authors are the `Co-authored-by` trailers GitHub links to an account, as for badges. The engine's `authors.toml` adds credit for work merged under someone else's commit or outside a pull request, and its `ROSTER.md` gives the roles. Accounts in `[bots]` here are left out, and `[aliases]` applies, so AUTHORS.md and the badges agree on who is who. The command warns about anyone without a row in `CLA-SIGNATORIES.md`.
+
+### Issues filed for someone else
+
+An issue opened for the person who found the problem names them on its own line: `Reported by: @handle` (the field is set under `[issues]` in `badges/rules.toml`). Issue badges then go to that person, and neither they nor the person who filed the issue may apply the badge label.
+
 ---
 
 ## Running locally
@@ -63,7 +78,7 @@ GITHUB_TOKEN=... python -m recognition detect --repo-dir . --out-body body.md   
 
 These steps need the organization's infrastructure scope. They follow the adoption of the Community Recognition Framework and the merge of `BADGES.md` into the engine's default branch, `develop` (set by `engine_branch` in `badges/rules.toml`).
 
-1. **Teams.** Create `officers` (the Executive Director and the Chief Scientist), `pumpstation`, `interceptor`, `trunk`, and `recognition-reviewers`. The bot reads them to check who applied a label and who may approve badges, and it stops with an error if one is missing. `pumpstation`, `interceptor`, and `trunk` may be empty. Give `@cbuahin`, `officers`, `recognition-reviewers`, and `pumpstation` write access to this repository; `.github/CODEOWNERS` lines naming anyone without write access are ignored.
+1. **Teams.** Create `executive-director` (the Executive Director and the Chief Scientist), `pumpstation`, `interceptor`, `trunk`, and `recognition-reviewers` (the Chief Scientist and the other badge reviewers). The bot reads them to check who applied a label and who may approve badges, and it stops with an error if one is missing. `pumpstation`, `interceptor`, and `trunk` may be empty. Give `@cbuahin`, `executive-director`, `recognition-reviewers`, and `pumpstation` write access to this repository; `.github/CODEOWNERS` lines naming anyone without write access are ignored.
 2. **GitHub App.** Create an organization-owned App named `hydrocouple-recognition`, with no webhook, and these permissions:
    - Repository: Contents (read and write), Pull requests (read and write), Issues (read and write), Discussions (read and write), Metadata (read).
    - Organization: Members (read).

@@ -10,7 +10,8 @@
 *                       @cbuahin
 
 # Award pull requests (bot-written records): badge reviewers, a team whose
-# membership the Executive Director sets.
+# membership the Executive Director sets with the Chief Scientist, a reviewer by
+# office.
 /awards/log.jsonl       @HydroCouple/recognition-reviewers
 /awards/rejected.jsonl  @HydroCouple/recognition-reviewers
 /awards/held.jsonl      @HydroCouple/recognition-reviewers
@@ -18,8 +19,8 @@
 
 # Human-proposed badges and opt-outs: any Maintainer may approve. An opt-out
 # PR must come from the person opting out.
-/awards/manual.toml     @HydroCouple/pumpstation @HydroCouple/officers
-/awards/optout.toml     @HydroCouple/pumpstation @HydroCouple/officers
+/awards/manual.toml     @HydroCouple/pumpstation @HydroCouple/executive-director
+/awards/optout.toml     @HydroCouple/pumpstation @HydroCouple/executive-director
 
 # Revocations, detection rules, bot code, and workflows: the Executive Director.
 /awards/revoked.toml    @cbuahin

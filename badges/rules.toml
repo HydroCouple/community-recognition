@@ -22,17 +22,26 @@ release_tag_pattern = '^v?\d+\.\d+\.0$'
 
 [teams]
 # Trunk rank and above: whose labels count toward badges.
-trunk_plus = ["trunk", "interceptor", "pumpstation", "officers"]
-# The Executive Director and the Chief Scientist (Datum acceptances).
-officers = ["officers"]
-# Badge reviewers, chosen by the Executive Director: who may approve the award
-# pull request and /reject or /hold proposals. Keep in step with .github/CODEOWNERS.
+trunk_plus = ["trunk", "interceptor", "pumpstation", "executive-director"]
+# The Executive Director and the Chief Scientist, who accept formulation proposals
+# (Datum). The Executive Director holds the Community Recognition Framework under the
+# Bylaws (Section 8.1).
+executive_director = ["executive-director"]
+# Badge reviewers, chosen by the Executive Director with the Chief Scientist, who is a
+# reviewer by office: who may approve the award pull request and /reject or /hold
+# proposals. Keep in step with .github/CODEOWNERS.
 approvers = ["recognition-reviewers"]
 
 [bots]
 # Accounts that never receive badges: AI coding assistants credited through
 # Co-authored-by lines, and service accounts. GitHub bot accounts are always skipped.
 ignore = ["Copilot", "copilot-swe-agent", "claude"]
+
+[issues]
+# An issue filed for someone else names them on its own line, for example
+# "Reported by: @handle". Issue badges (Smoke Test, Continuity Error, Leak
+# Detection, Freeboard) then go to that person, not to whoever opened the issue.
+reported_by_field = "Reported by"
 
 [aliases]
 # One person, several GitHub accounts: badges are recorded under the account on the right.
@@ -104,6 +113,7 @@ paths = []
 
 [rules.datum]
 label = "rfc-accepted"
+labeled_by = "executive_director"
 
 # Community --------------------------------------------------------------------
 

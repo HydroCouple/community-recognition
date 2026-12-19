@@ -5,6 +5,7 @@ returns plain dicts so rules can be tested with recorded data:
 
 merged_pulls(repo) -> [{
     "repo", "number", "url", "author", "merged_at", "body",
+    "merge_commit": oid | None,               # the commit the merge put on its base
     "labels": [name],
     "label_events": [{"label", "actor", "created_at"}],
     "files": [{"path", "change"}],            # change: ADDED, MODIFIED, ...

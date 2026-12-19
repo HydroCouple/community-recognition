@@ -20,5 +20,5 @@
 #   "https://github.com/example-org/flood-tool",
 #   "https://github.com/example-org/flood-tool#acknowledgements",
 # ]
-# proposer = "corinne-wf-home"
+# proposer = "example-maintainer"
 # note = "Flood screening tool built on the engine; README credits and cites openswmm.engine."
