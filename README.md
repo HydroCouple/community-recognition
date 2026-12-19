@@ -89,7 +89,7 @@ These steps need the organization's infrastructure scope. They follow the adopti
    - Require a pull request with code-owner review.
    - Require the status check `CI / test`.
    - Block force pushes and deletion.
-   - Add **no bypass actors**.
+   - Add **one bypass actor**: the organization-admin role, for the Executive Director as the only organization owner. GitHub doesn't let anyone approve their own pull request, and `.github/CODEOWNERS` names only the Executive Director for the bot code, rules and workflows. Never add the App or any team.
 
    Leave `awards/pending` unprotected; the bot force-pushes it.
 5. **Engine protection.** Make sure the engine's rulesets don't list the App as a bypass actor. The App has Contents write, but it only ever writes to this repository.
