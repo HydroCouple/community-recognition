@@ -2,8 +2,8 @@
 
 Welcome! This repository holds the contributors table for **openswmm.engine** and the recognition bot that keeps it up to date.
 
-- **[CONTRIBUTORS.md](./CONTRIBUTORS.md):** everyone who has earned a [HydroCouple badge](https://github.com/HydroCouple/openswmm.engine/blob/main/BADGES.md).
-- **How badges work:** see [BADGES.md](https://github.com/HydroCouple/openswmm.engine/blob/main/BADGES.md) in the engine repository.
+- **[CONTRIBUTORS.md](./CONTRIBUTORS.md):** everyone who has earned a [HydroCouple badge](https://github.com/HydroCouple/openswmm.engine/blob/develop/BADGES.md).
+- **How badges work:** see [BADGES.md](https://github.com/HydroCouple/openswmm.engine/blob/develop/BADGES.md) in the engine repository.
 - **To opt out:** open a pull request adding yourself to [`awards/optout.toml`](./awards/optout.toml).
 
 ---
