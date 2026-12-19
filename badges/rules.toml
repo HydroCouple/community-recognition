@@ -24,8 +24,8 @@ release_tag_pattern = '^v?\d+\.\d+\.0$'
 # Trunk rank and above: whose labels count toward badges.
 trunk_plus = ["trunk", "interceptor", "pumpstation", "executive-director"]
 # The Executive Director and the Chief Scientist, who accept formulation proposals
-# (Datum). The Executive Director holds the Community Recognition Framework under the
-# Bylaws (Section 8.1).
+# (Datum); the Executive Director has the final say. The Executive Director holds the
+# Community Recognition Framework under the Bylaws (Section 8.1).
 executive_director = ["executive-director"]
 # Badge reviewers, chosen by the Executive Director with the Chief Scientist, who is a
 # reviewer by office: who may approve the award pull request and /reject or /hold
