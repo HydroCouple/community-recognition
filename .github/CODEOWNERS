@@ -18,8 +18,8 @@
 
 # Human-proposed badges and opt-outs: any Maintainer may approve. An opt-out
 # PR must come from the person opting out.
-/awards/manual.toml     @HydroCouple/pumpstation @HydroCouple/officers
-/awards/optout.toml     @HydroCouple/pumpstation @HydroCouple/officers
+/awards/manual.toml     @HydroCouple/pumpstation @HydroCouple/executive-director
+/awards/optout.toml     @HydroCouple/pumpstation @HydroCouple/executive-director
 
 # Revocations, detection rules, bot code, and workflows: the Executive Director.
 /awards/revoked.toml    @cbuahin

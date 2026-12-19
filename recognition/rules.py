@@ -288,7 +288,8 @@ def datum(ctx, rule):
     candidates = []
     for repo in ctx.config.repos:
         for issue in ctx.issues(repo):
-            event = qualifying_label(ctx, issue, [rule["label"]], "officers")
+            event = qualifying_label(ctx, issue, [rule["label"]],
+                                     rule.get("labeled_by", "executive_director"))
             if not event:
                 continue
             linked = list(_linked_discussions(ctx, issue["body"]))

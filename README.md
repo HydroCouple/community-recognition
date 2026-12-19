@@ -78,7 +78,7 @@ GITHUB_TOKEN=... python -m recognition detect --repo-dir . --out-body body.md   
 
 These steps need the organization's infrastructure scope. They follow the adoption of the Community Recognition Framework and the merge of `BADGES.md` into the engine's default branch, `develop` (set by `engine_branch` in `badges/rules.toml`).
 
-1. **Teams.** Create `officers` (the Executive Director and the Chief Scientist), `pumpstation`, `interceptor`, `trunk`, and `recognition-reviewers`. The bot reads them to check who applied a label and who may approve badges, and it stops with an error if one is missing. `pumpstation`, `interceptor`, and `trunk` may be empty. Give `@cbuahin`, `officers`, `recognition-reviewers`, and `pumpstation` write access to this repository; `.github/CODEOWNERS` lines naming anyone without write access are ignored.
+1. **Teams.** Create `executive-director` (the Executive Director), `pumpstation`, `interceptor`, `trunk`, and `recognition-reviewers`. The bot reads them to check who applied a label and who may approve badges, and it stops with an error if one is missing. `pumpstation`, `interceptor`, and `trunk` may be empty. Give `@cbuahin`, `executive-director`, `recognition-reviewers`, and `pumpstation` write access to this repository; `.github/CODEOWNERS` lines naming anyone without write access are ignored.
 2. **GitHub App.** Create an organization-owned App named `hydrocouple-recognition`, with no webhook, and these permissions:
    - Repository: Contents (read and write), Pull requests (read and write), Issues (read and write), Discussions (read and write), Metadata (read).
    - Organization: Members (read).

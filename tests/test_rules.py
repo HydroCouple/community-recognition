@@ -129,12 +129,12 @@ class IssueRules(unittest.TestCase):
         self.assertEqual(found(result), {("triager", "cctvCrawl")})
         self.assertEqual(found(run("cctvCrawl", issues=enough[:24])), set())
 
-    def test_datum_credits_the_linked_proposal_author_when_an_officer_accepts(self):
+    def test_datum_credits_the_linked_proposal_author_when_the_executive_director_accepts(self):
         link = f"Accepted: https://github.com/{ENGINE}/discussions/7"
         result = run("datum",
                      discussions=[discussion(7, "proposer")],
-                     issues=[issue(1, "officer", ["rfc-accepted"],
-                                   [label("rfc-accepted", "officer")], body=link),
+                     issues=[issue(1, "lead", ["rfc-accepted"],
+                                   [label("rfc-accepted", "lead")], body=link),
                              issue(2, "bob", ["rfc-accepted"],
                                    [label("rfc-accepted", "triager")], body=link)])
         self.assertEqual(found(result), {("proposer", "datum")})
