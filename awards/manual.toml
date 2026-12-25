@@ -219,3 +219,34 @@ evidence = [
 ]
 proposer = "cbuahin"
 note = "Found and fixed the ODE workspace leaked at each thread's exit; measured before and after."
+
+[[award]]
+login = "dickinsonre"
+badge = "cctvCrawl"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/243",
+  "https://github.com/HydroCouple/openswmm.engine/issues/162",
+  "https://github.com/HydroCouple/openswmm.engine/issues/158",
+  "https://github.com/HydroCouple/openswmm.engine/issues/164",
+  "https://github.com/HydroCouple/openswmm.engine/issues/166",
+  "https://github.com/HydroCouple/openswmm.engine/issues/170",
+  "https://github.com/HydroCouple/openswmm.engine/issues/171",
+  "https://github.com/HydroCouple/openswmm.engine/issues/173",
+  "https://github.com/HydroCouple/openswmm.engine/issues/177",
+  "https://github.com/HydroCouple/openswmm.engine/issues/178",
+  "https://github.com/HydroCouple/openswmm.engine/issues/194",
+  "https://github.com/HydroCouple/openswmm.engine/issues/248",
+  "https://github.com/HydroCouple/openswmm.engine/issues/249",
+  "https://github.com/HydroCouple/openswmm.engine/issues/250",
+]
+proposer = "cbuahin"
+note = "Commented on 28 issues opened by others before 6.0.0, checking many against the code; the bot counts labels and closes, not comments."
+
+[[award]]
+login = "dickinsonre"
+badge = "backwater"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/47",
+]
+proposer = "cbuahin"
+note = "Named the cause after almost four months without a comment; the later fix confirmed it."
