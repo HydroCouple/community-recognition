@@ -250,3 +250,30 @@ evidence = [
 ]
 proposer = "cbuahin"
 note = "Named the cause after almost four months without a comment; the later fix confirmed it."
+
+[[award]]
+login = "corinne-wf-home"
+badge = "ratingCurve"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.lab/commit/93eb607c",
+]
+proposer = "cbuahin"
+note = "Wrote the Rainfall Trajectory Lab notebook; the bot does not watch openswmm.lab yet."
+
+[[award]]
+login = "corinne-wf-home"
+badge = "trenchless"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/pull/139",
+]
+proposer = "cbuahin"
+note = "One evaluation of the cross-section closures in the finite-volume solver, with identical results; merged as @wiesnerfriedman."
+
+[[award]]
+login = "corinne-wf-home"
+badge = "freeboard"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/228",
+]
+proposer = "cbuahin"
+note = "Found that second-order 2D reconstruction, added after alpha.3, disturbs a lake at rest; fixed before alpha.4."
