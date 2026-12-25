@@ -37,9 +37,9 @@ ROSTER_MD = """# Roster
 
 ## Lead developer
 
-| Name | GitHub |
-|---|---|
-| Lea Lead | [@lead](https://github.com/lead) |
+| Name | GitHub | In the project |
+|---|---|---|
+| Lea Lead | [@lead](https://github.com/lead) | founder |
 
 ## Maintainers
 
@@ -109,7 +109,7 @@ class ParsingTests(unittest.TestCase):
     def test_roster_sections_in_order(self):
         roles = authors.parse_roster(ROSTER_MD)
         self.assertEqual([heading for heading, _ in roles], ["Lead developer", "Maintainers"])
-        self.assertEqual(roles[1][1], [("Lea Lead", "lead"), ("Mia Maint", "mia-m")])
+        self.assertEqual(roles[1][1], [("Lea Lead", "lead", ""), ("Mia Maint", "mia-m", "")])
 
     def test_signatories(self):
         self.assertEqual(authors.parse_signatories(SIGNATORIES_MD), {"alice"})
@@ -149,14 +149,27 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(authors.write(self.repo.path, result, check=True), ["AUTHORS.md"])
         self.assertEqual(authors.write(self.repo.path, result), ["AUTHORS.md"])
         text = (self.repo.path / "AUTHORS.md").read_text()
-        self.assertIn("## Lead developer\n\n- Lea Lead ([@lead](https://github.com/lead))", text)
+        self.assertIn("## Lead developer\n\n- " + authors._avatar("lead")
+                      + "Lea Lead ([@lead](https://github.com/lead)), founder\n", text)
         self.assertIn("<!-- BEGIN GENERATED: contributors -->\n"
-                      "- [@alice](https://github.com/alice)\n"
-                      "- [@bob](https://github.com/bob)\n", text)
+                      "- " + authors._avatar("alice") + "[@alice](https://github.com/alice)\n"
+                      "- " + authors._avatar("bob") + "[@bob](https://github.com/bob)\n", text)
         self.assertIn("Hand-written text stays.", text)
         self.assertNotIn("stale", text)
         self.assertNotIn("@", text.split("## Upstream")[1])
         self.assertEqual(authors.write(self.repo.path, result, check=True), [])
+
+    def test_docs_page_has_no_remote_images(self):
+        toml = self.repo.path / "authors.toml"
+        toml.write_text('outputs = ["AUTHORS.md", "docs/authors.md"]\n' + "".join(
+            l for l in toml.read_text().splitlines(True) if not l.startswith("outputs")))
+        page = self.repo.path / "docs" / "authors.md"
+        page.parent.mkdir(exist_ok=True)
+        page.write_text((self.repo.path / "AUTHORS.md").read_text())
+        authors.write(self.repo.path, self.build())
+        self.assertNotIn("<img", page.read_text())
+        self.assertIn("- [@alice](https://github.com/alice)\n", page.read_text())
+        self.assertIn("<img", (self.repo.path / "AUTHORS.md").read_text())
 
     def test_credit_evidence_must_be_a_commit(self):
         toml = self.repo.path / "authors.toml"

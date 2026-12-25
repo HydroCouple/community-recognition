@@ -22,3 +22,270 @@
 # ]
 # proposer = "example-maintainer"
 # note = "Flood screening tool built on the engine; README credits and cites openswmm.engine."
+
+# Before alpha 4: work the bot can't see, because it was committed directly or its labels
+# were missing or applied by the reporter. To be approved by someone other than the recipient.
+
+[[award]]
+login = "cbuahin"
+badge = "greenInfrastructure"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/commit/437dc5bb",
+  "https://github.com/HydroCouple/openswmm.engine/commit/dc19be17",
+]
+proposer = "cbuahin"
+note = "Layered storage-node LIDs and the 1D Richards LID column, committed directly."
+
+[[award]]
+login = "cbuahin"
+badge = "trenchless"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/commit/85045c4a",
+  "https://github.com/HydroCouple/openswmm.engine/pull/404",
+]
+proposer = "cbuahin"
+note = "One definition of every cross-section formula; the GeoPackage library as an object library."
+
+[[award]]
+login = "cbuahin"
+badge = "asBuilt"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/commit/54998c03",
+]
+proposer = "cbuahin"
+note = "Brought manual Chapter 8 back in line with the junction model that ships."
+
+[[award]]
+login = "cbuahin"
+badge = "dyeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/commit/57ca5975",
+  "https://github.com/HydroCouple/openswmm.engine/commit/b95bec1e",
+]
+proposer = "cbuahin"
+note = "Transcritical bump, Thacker bowl and lake-at-rest cases checked against exact solutions, committed directly."
+
+[[award]]
+login = "cbuahin"
+badge = "smokeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/325",
+]
+proposer = "cbuahin"
+note = "Table impact report and delete miss POLYGON links."
+
+[[award]]
+login = "cbuahin"
+badge = "continuityError"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/328",
+]
+proposer = "cbuahin"
+note = "A ponded 2D-coupled junction oscillates across its rim."
+
+[[award]]
+login = "cbuahin"
+badge = "freeboard"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/387",
+]
+proposer = "cbuahin"
+note = "Slower SLOT convergence introduced after alpha.3 and caught before alpha.4."
+
+[[award]]
+login = "dickinsonre"
+badge = "smokeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/199",
+]
+proposer = "cbuahin"
+note = "Permeable pavement regeneration degree is never read."
+
+[[award]]
+login = "dickinsonre"
+badge = "continuityError"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/271",
+  "https://github.com/HydroCouple/openswmm.engine/issues/272",
+]
+proposer = "cbuahin"
+note = "Lean assessment findings, filed by @cbuahin with credit to @dickinsonre."
+
+[[award]]
+login = "corinne-wf-home"
+badge = "smokeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/219",
+]
+proposer = "cbuahin"
+note = "Hotstart count mismatch is not reported."
+
+[[award]]
+login = "corinne-wf-home"
+badge = "continuityError"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/218",
+]
+proposer = "cbuahin"
+note = "Diverged run reported as a success."
+
+[[award]]
+login = "ddspot"
+badge = "smokeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/88",
+]
+proposer = "cbuahin"
+note = "Runoff continuity of -122 % in metric units."
+
+[[award]]
+login = "ddspot"
+badge = "continuityError"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/102",
+]
+proposer = "cbuahin"
+note = "LID underdrain corrupts runoff continuity."
+
+[[award]]
+login = "ddspot"
+badge = "greenInfrastructure"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/pull/103",
+]
+proposer = "cbuahin"
+note = "Restored LID unit conversions and mass-balance coupling."
+
+[[award]]
+login = "razaali10"
+badge = "smokeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/148",
+]
+proposer = "cbuahin"
+note = "Storage node reports zero volume through an orifice and weir."
+
+[[award]]
+login = "razaali10"
+badge = "continuityError"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/148",
+]
+proposer = "cbuahin"
+note = "-100 % continuity error at the same storage node."
+
+[[award]]
+login = "JoaquinAlvarado-py"
+badge = "smokeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/131",
+]
+proposer = "cbuahin"
+note = "LID area counted twice."
+
+[[award]]
+login = "adivoky"
+badge = "smokeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/86",
+]
+proposer = "cbuahin"
+note = "Time series parsed incorrectly when dates are added."
+
+[[award]]
+login = "scott-jeffers"
+badge = "smokeTest"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/243",
+]
+proposer = "cbuahin"
+note = "Richards LID underdrain outflow scales with ROUTING_STEP."
+
+[[award]]
+login = "mathieudseguin"
+badge = "cipp"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/pull/241",
+  "https://github.com/HydroCouple/openswmm.engine/issues/240",
+]
+proposer = "cbuahin"
+note = "Fixed the GCC 16 build failure."
+
+[[award]]
+login = "cbuahin"
+badge = "leakDetection"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/commit/fc31c915",
+]
+proposer = "cbuahin"
+note = "Found and fixed the ODE workspace leaked at each thread's exit; measured before and after."
+
+[[award]]
+login = "dickinsonre"
+badge = "cctvCrawl"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/243",
+  "https://github.com/HydroCouple/openswmm.engine/issues/162",
+  "https://github.com/HydroCouple/openswmm.engine/issues/158",
+  "https://github.com/HydroCouple/openswmm.engine/issues/164",
+  "https://github.com/HydroCouple/openswmm.engine/issues/166",
+  "https://github.com/HydroCouple/openswmm.engine/issues/170",
+  "https://github.com/HydroCouple/openswmm.engine/issues/171",
+  "https://github.com/HydroCouple/openswmm.engine/issues/173",
+  "https://github.com/HydroCouple/openswmm.engine/issues/177",
+  "https://github.com/HydroCouple/openswmm.engine/issues/178",
+  "https://github.com/HydroCouple/openswmm.engine/issues/194",
+  "https://github.com/HydroCouple/openswmm.engine/issues/248",
+  "https://github.com/HydroCouple/openswmm.engine/issues/249",
+  "https://github.com/HydroCouple/openswmm.engine/issues/250",
+]
+proposer = "cbuahin"
+note = "Commented on 28 issues opened by others before 6.0.0, checking many against the code; the bot counts labels and closes, not comments."
+
+[[award]]
+login = "dickinsonre"
+badge = "backwater"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/47",
+]
+proposer = "cbuahin"
+note = "Named the cause after almost four months without a comment; the later fix confirmed it."
+
+[[award]]
+login = "corinne-wf-home"
+badge = "ratingCurve"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.lab/commit/93eb607c",
+]
+proposer = "cbuahin"
+note = "Wrote the Rainfall Trajectory Lab notebook; the bot does not watch openswmm.lab yet."
+
+[[award]]
+login = "corinne-wf-home"
+badge = "trenchless"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/pull/139",
+]
+proposer = "cbuahin"
+note = "One evaluation of the cross-section closures in the finite-volume solver, with identical results; merged as @wiesnerfriedman."
+
+[[award]]
+login = "corinne-wf-home"
+badge = "freeboard"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/228",
+]
+proposer = "cbuahin"
+note = "Found that second-order 2D reconstruction, added after alpha.3, disturbs a lake at rest; fixed before alpha.4."
+
+[[award]]
+login = "cbuahin"
+badge = "backwater"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/32",
+  "https://github.com/HydroCouple/openswmm.engine/issues/30",
+  "https://github.com/HydroCouple/openswmm.engine/issues/20",
+  "https://github.com/HydroCouple/openswmm.engine/issues/23",
+]
+proposer = "cbuahin"
+note = "Brought over reports still open in EPA's repository since 2023 and 2024, and fixed them in OpenSWMM."

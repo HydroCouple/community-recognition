@@ -49,6 +49,7 @@ _BLOCK_RE = "<!-- BEGIN GENERATED: {name} -->\n.*?<!-- END GENERATED: {name} -->
 class Person:
     login: str
     name: str = ""                                  # roles only, from ROSTER.md
+    about: str = ""                                 # roles only, ROSTER.md's optional third column
     pulls: list = field(default_factory=list)       # merged pull request numbers
     credited: list = field(default_factory=list)    # credit entries from authors.toml
 
@@ -73,7 +74,10 @@ def load_toml(path):
 
 
 def parse_roster(text):
-    """[(role heading, [(name, login)])] from ROSTER.md's Name | GitHub tables."""
+    """[(role heading, [(name, login, about)])] from ROSTER.md's Name | GitHub tables.
+
+    A third column, when a table has one, describes what the person did.
+    """
     roles, current = [], None
     for raw in text.splitlines():
         line = raw.strip()
@@ -88,7 +92,8 @@ def parse_roster(text):
             continue
         login = _LOGIN.search(cells[1])
         if login:
-            current[1].append((cells[0], login.group(1)))
+            about = cells[2] if len(cells) > 2 else ""
+            current[1].append((cells[0], login.group(1), about))
     return [(heading, people) for heading, people in roles if people]
 
 
@@ -167,12 +172,12 @@ def build(engine, config, source, rev="HEAD"):
     roster = parse_roster(roster_path.read_text()) if roster_path.exists() else []
     for heading, members in roster:
         listed = []
-        for name, login in members:
+        for name, login, about in members:
             login = config.canonical(login)
             if login.lower() in placed:
                 continue
             placed.add(login.lower())
-            listed.append(Person(login, name))
+            listed.append(Person(login, name, about))
         if listed:
             roles.append((heading, listed))
 
@@ -195,13 +200,20 @@ def _handle(login):
     return f"[@{login}](https://github.com/{login})"
 
 
-def render_blocks(result):
-    roles = "\n\n".join(f"## {heading}\n\n" + "\n".join(f"- {p.name} ({_handle(p.login)})"
-                                                         for p in members)
+def _avatar(login):
+    return f'<img src="https://github.com/{login}.png?size=48" width="24" height="24" alt=""/> '
+
+
+def render_blocks(result, avatars=True):
+    avatar = _avatar if avatars else lambda login: ""
+    roles = "\n\n".join(f"## {heading}\n\n" + "\n".join(
+                            f"- {avatar(p.login)}{p.name} ({_handle(p.login)})"
+                            + (f", {p.about}" if p.about else "") for p in members)
                         for heading, members in result.roles)
     return {
         "roles": roles + "\n" if roles else "",
-        "contributors": "".join(f"- {_handle(p.login)}\n" for p in result.contributors),
+        "contributors": "".join(f"- {avatar(p.login)}{_handle(p.login)}\n"
+                                for p in result.contributors),
     }
 
 
@@ -222,11 +234,12 @@ def write(engine, result, check=False):
     """Fill every output file listed in authors.toml; return the paths that changed."""
     engine = Path(engine)
     outputs = load_toml(engine / AUTHORS_TOML).get("outputs", ["AUTHORS.md"])
-    blocks = render_blocks(result)
     changed = []
     for relative in outputs:
         path = engine / relative
         old = path.read_text()
+        # The engine's documentation check allows only images kept in the repository.
+        blocks = render_blocks(result, avatars=not relative.startswith("docs/"))
         new, _ = fill(old, blocks, relative)
         if new != old:
             changed.append(relative)
