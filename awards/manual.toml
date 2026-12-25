@@ -277,3 +277,15 @@ evidence = [
 ]
 proposer = "cbuahin"
 note = "Found that second-order 2D reconstruction, added after alpha.3, disturbs a lake at rest; fixed before alpha.4."
+
+[[award]]
+login = "cbuahin"
+badge = "backwater"
+evidence = [
+  "https://github.com/HydroCouple/openswmm.engine/issues/32",
+  "https://github.com/HydroCouple/openswmm.engine/issues/30",
+  "https://github.com/HydroCouple/openswmm.engine/issues/20",
+  "https://github.com/HydroCouple/openswmm.engine/issues/23",
+]
+proposer = "cbuahin"
+note = "Brought over reports still open in EPA's repository since 2023 and 2024, and fixed them in OpenSWMM."
