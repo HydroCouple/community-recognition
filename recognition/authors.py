@@ -201,17 +201,18 @@ def _handle(login):
 
 
 def _avatar(login):
-    return f'<img src="https://github.com/{login}.png?size=48" width="24" height="24" alt=""/>'
+    return f'<img src="https://github.com/{login}.png?size=48" width="24" height="24" alt=""/> '
 
 
-def render_blocks(result):
+def render_blocks(result, avatars=True):
+    avatar = _avatar if avatars else lambda login: ""
     roles = "\n\n".join(f"## {heading}\n\n" + "\n".join(
-                            f"- {_avatar(p.login)} {p.name} ({_handle(p.login)})"
+                            f"- {avatar(p.login)}{p.name} ({_handle(p.login)})"
                             + (f", {p.about}" if p.about else "") for p in members)
                         for heading, members in result.roles)
     return {
         "roles": roles + "\n" if roles else "",
-        "contributors": "".join(f"- {_avatar(p.login)} {_handle(p.login)}\n"
+        "contributors": "".join(f"- {avatar(p.login)}{_handle(p.login)}\n"
                                 for p in result.contributors),
     }
 
@@ -233,11 +234,12 @@ def write(engine, result, check=False):
     """Fill every output file listed in authors.toml; return the paths that changed."""
     engine = Path(engine)
     outputs = load_toml(engine / AUTHORS_TOML).get("outputs", ["AUTHORS.md"])
-    blocks = render_blocks(result)
     changed = []
     for relative in outputs:
         path = engine / relative
         old = path.read_text()
+        # The engine's documentation check allows only images kept in the repository.
+        blocks = render_blocks(result, avatars=not relative.startswith("docs/"))
         new, _ = fill(old, blocks, relative)
         if new != old:
             changed.append(relative)
